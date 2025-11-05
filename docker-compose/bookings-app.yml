@@ -1,0 +1,26 @@
+services:
+  bookings-app:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+    container_name: maersk-bookings-app
+    restart: always
+    ports:
+      - "8181:8181"
+    environment:
+      # Override MongoDB URI to use container names instead of localhost
+      - SPRING_DATA_MONGODB_URI=mongodb://mongo1:27017,mongo2:27017,mongo3:27017/bookingsdb?replicaSet=rs0
+      - SPRING_PROFILES_ACTIVE=docker
+      # WebClient configuration for external services
+      - WEBCLIENT_BASE_URL=https://maersk.com/api/bookings
+      # Logging configuration
+      - LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_DATA_MONGODB=INFO
+      - LOGGING_LEVEL_COM_MAERSK_BOOKINGS=INFO
+    networks:
+      - maersk-bookings-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8181/api/bookings/v3/api-docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

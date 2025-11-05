@@ -1,0 +1,89 @@
+{
+	"info": {
+		"_postman_id": "51839a7e-4445-42bd-ab5b-50d428364131",
+		"name": "maersk-tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "8400997"
+	},
+	"item": [
+		{
+			"name": "create-booking-success",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"containerSize\" : 5,\r\n    \"containerType\" : \"DRY\",\r\n    \"origin\": \"UnitedS\",\r\n    \"destination\": \"UnitedK\",\r\n    \"quantity\": 5,\r\n    \"timestamp\": \"2025-10-12T13:53:09Z\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{baseURL}}/api/bookings/create-booking"
+			},
+			"response": []
+		},
+		{
+			"name": "check-available-failure",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"containerSize\" : 2,\r\n    \"containerType\" : \"DRY\",\r\n    \"origin\": \"UnitedS\",\r\n    \"destination\": \"UnitedK\",\r\n    \"quantity\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{baseURL}}/api/bookings/check-available"
+			},
+			"response": []
+		},
+		{
+			"name": "create-invalidbooking-validationfailure",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"containerSize\" : 2,\r\n    \"containerType\" : \"DRY\",\r\n    \"origin\": \"US\",\r\n    \"destination\": \"UnitedK\",\r\n    \"quantity\": 150\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{baseURL}}/api/bookings/create-booking"
+			},
+			"response": []
+		},
+		{
+			"name": "check-available-invalid-validationfailure",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"containerSize\" : 20,\r\n    \"containerType\" : \"INVALID\",\r\n    \"origin\": \"UnitedS\",\r\n    \"destination\": \"UnitedK\",\r\n    \"quantity\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{baseURL}}/api/bookings/check-available"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
