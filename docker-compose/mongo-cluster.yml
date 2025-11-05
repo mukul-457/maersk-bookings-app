@@ -1,0 +1,59 @@
+services:
+  mongo1:
+    image: mongo:7.0
+    container_name: mongo1
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo1_data:/data/db
+    command: mongod --replSet rs0 --bind_ip_all
+    networks:
+      - maersk-bookings-net
+
+  mongo2:
+    image: mongo:7.0
+    container_name: mongo2
+    restart: always
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo2_data:/data/db
+    command: mongod --replSet rs0 --bind_ip_all
+    networks:
+      - maersk-bookings-net
+
+  mongo3:
+    image: mongo:7.0
+    container_name: mongo3
+    restart: always
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo3_data:/data/db
+    command: mongod --replSet rs0 --bind_ip_all
+    networks:
+      - maersk-bookings-net
+
+  mongo-setup:
+    image: mongo:7.0
+    container_name: mongo-setup
+    restart: "no"
+    networks:
+      - maersk-bookings-net
+    depends_on:
+      - mongo1
+      - mongo2
+      - mongo3
+    volumes:
+      - ./setup-replica.js:/setup.js
+    entrypoint: [
+      "bash", "-c",
+      "sleep 15 && mongosh --host mongo1:27017 /setup.js"
+    ]
+
+volumes:
+  mongo1_data:
+  mongo2_data:
+  mongo3_data:
+
